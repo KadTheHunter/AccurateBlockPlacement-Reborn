@@ -1,5 +1,7 @@
 package net.clayborn.accurateblockplacement.mixin;
 
+import com.mojang.blaze3d.platform.Window;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -258,8 +260,11 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 			autoRepeatWaitingOnCooldown = true;
 			backFillList.clear();
 
-			if(client.getWindow().getScreenWidth() > 0 && client.getWindow().getScreenHeight() > 0) {
-				lastFreshPressMouseRatio = new Vec3(client.mouseHandler.xpos() / client.getWindow().getScreenWidth(), client.mouseHandler.ypos() / client.getWindow().getScreenHeight(), 0);
+			Window window = client.getWindow();
+			if (window.getGuiScaledWidth() > 0 && window.getGuiScaledHeight() > 0) {
+				lastFreshPressMouseRatio = new Vec3(
+						client.mouseHandler.getScaledXPos(window) / window.getGuiScaledWidth(),
+						client.mouseHandler.getScaledYPos(window) / window.getGuiScaledHeight(), 0);
 			}
 			else {
 				lastFreshPressMouseRatio = null;
@@ -358,8 +363,11 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 			Vec3 currentMouseRatio = null;
 
-			if(client.getWindow().getScreenWidth() > 0 && client.getWindow().getScreenHeight() > 0) {
-				currentMouseRatio = new Vec3(client.mouseHandler.xpos() / client.getWindow().getScreenWidth(), client.mouseHandler.ypos() / client.getWindow().getScreenHeight(), 0);
+			Window window = client.getWindow();
+			if (window.getGuiScaledWidth() > 0 && window.getGuiScaledHeight() > 0) {
+				lastFreshPressMouseRatio = new Vec3(
+						client.mouseHandler.getScaledXPos(window) / window.getGuiScaledWidth(),
+						client.mouseHandler.getScaledYPos(window) / window.getGuiScaledHeight(), 0);
 			}
 
 			// Condition:
