@@ -13,6 +13,8 @@
 ![Modrinth Downloads](https://img.shields.io/modrinth/dt/kzwxhsjp?style=for-the-badge&logo=modrinth)
 ![CurseForge Downloads](https://img.shields.io/curseforge/dt/886719?style=for-the-badge&logo=curseforge)
 
+[![Discord](https://img.shields.io/badge/Discord-Flagship-000000?style=for-the-badge&logo=discord&logoColor=39FF14)](https://discord.gg/gvY4rYTgMa)
+
 [![Crowdin](https://badges.crowdin.net/accurate-block-placement-reborn/localized.svg)](https://crowdin.com/project/accurate-block-placement-reborn)
 
 </div>
@@ -41,6 +43,11 @@ Fast Block Breaking makes breaking blocks much easier and more consistent, by re
 No GIF for this one yet :(, _essentially haste insta-mining but for creative mode_
 
 Disabled by default, can be toggled on or off through the config or by way of a configurable keybind (default: Not Bound).
+
+## Community
+Questions, chat and informal help: [Join the Discord](https://discord.gg/gvY4rYTgMa).
+
+Bugs and feature requests: [GitHub Issues](https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn/issues).
 
 ## License
 Accurate Block Placement: Reborn is provided under the [MIT License](https://github.com/hschwar/AccurateBlockPlacement-Reborn/blob/main/LICENSE).
