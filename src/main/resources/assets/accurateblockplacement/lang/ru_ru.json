@@ -23,5 +23,7 @@
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled": "Рамки",
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled.tooltip": "Размещать рамки аккуратно?",
   "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled": "Яйца призыва",
-  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Призывать существ аккуратно?"
+  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Призывать существ аккуратно?",
+  "modmenu.nameTranslation.accurateblockplacement": "Accurate Block Placement",
+  "modmenu.descriptionTranslation.accurateblockplacement": "Build at super speed with your bare hands!"
 }
