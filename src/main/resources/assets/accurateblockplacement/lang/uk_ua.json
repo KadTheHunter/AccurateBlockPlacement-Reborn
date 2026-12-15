@@ -23,5 +23,7 @@
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled": "Рамки для предметів",
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled.tooltip": "Точно розміщувати Рамку для предметів?",
   "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled": "Яйця виклику",
-  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Точно розміщувати Яйця виклику?"
+  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Точно розміщувати Яйця виклику?",
+  "modmenu.nameTranslation.accurateblockplacement": "Accurate Block Placement",
+  "modmenu.descriptionTranslation.accurateblockplacement": "Build at super speed with your bare hands!"
 }
