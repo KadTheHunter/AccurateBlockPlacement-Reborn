@@ -20,11 +20,12 @@
 		"seriousfreezing",
 		"AnarchByte",
 		"murilommelo",
-		"miqueaslell-code"
+		"miqueaslell-code",
+		"sinecraft-dev"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/accurate-block-placement-reborn",
-		"sources": "https://github.com/hschwar/AccurateBlockPlacement-Reborn"
+		"sources": "https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn"
 	},
 
 	"license": "MIT",
