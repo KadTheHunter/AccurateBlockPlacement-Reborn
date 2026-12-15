@@ -23,5 +23,7 @@
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled": "Molduras",
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled.tooltip": "Colocar molduras corretamente?",
   "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled": "Ovos de Invocação",
-  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Colocar ovos de invocação corretamente?"
+  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Colocar ovos de invocação corretamente?",
+  "modmenu.nameTranslation.accurateblockplacement": "Accurate Block Placement",
+  "modmenu.descriptionTranslation.accurateblockplacement": "Build at super speed with your bare hands!"
 }

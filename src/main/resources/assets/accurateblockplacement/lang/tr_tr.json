@@ -23,5 +23,7 @@
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled": "Item Frames",
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled.tooltip": "Place Item Frames accurately?",
   "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled": "Spawn Eggs",
-  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Place Spawn Eggs accurately?"
+  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Place Spawn Eggs accurately?",
+  "modmenu.nameTranslation.accurateblockplacement": "Accurate Block Placement",
+  "modmenu.descriptionTranslation.accurateblockplacement": "Build at super speed with your bare hands!"
 }
