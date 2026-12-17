@@ -385,7 +385,7 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 			boolean hasMouseMoved = (currentMouseRatio != null && lastFreshPressMouseRatio != null && lastFreshPressMouseRatio.distanceTo(currentMouseRatio) >= 0.1);
 
-			boolean isOnCooldown = autoRepeatWaitingOnCooldown && clientAccessor.accurateblockplacement_GetItemUseCooldown() > 0 && !hasMouseMoved;
+			boolean isOnCooldown = autoRepeatWaitingOnCooldown && clientAccessor.accurateblockplacement_GetItemUseCooldown() > 0 && !isPlacementTargetFresh;
 
 			// if [ [ this is a fresh keypress ] OR
 			// [ [ we have a fresh place to put a block ] AND
