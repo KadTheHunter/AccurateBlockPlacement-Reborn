@@ -84,7 +84,6 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 	@Unique
 	private Boolean autoRepeatWaitingOnCooldown = true;
 	@Unique
-	private boolean interactedThisHold = false;
 	@Unique
 	private Vec3 lastFreshPressMouseRatio = null;
 	@Unique
@@ -177,12 +176,18 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 	@Unique
 	private static boolean doesBlockHaveOverriddenActivateMethod(Block block) {
-		for (Class<?> c = block.getClass(); c != null && c != Block.class; c = c.getSuperclass()) {
-			for (Method m : c.getDeclaredMethods()) {
-				if (m.getName().equals("useWithoutItem")) return true;
-			}
+		if(blockActivateMethodName == null) {
+			return false;
 		}
-		return false;
+
+		try {
+			Method activateMethod = block.getClass().getDeclaredMethod(blockActivateMethodName, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class);
+			return activateMethod.getDeclaringClass()!= Block.class;
+		}
+		catch (NoSuchMethodException e) {
+			return false;
+		}
+
 	}
 
 	@Unique
@@ -219,7 +224,6 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 			autoRepeatWaitingOnCooldown = true;
 			backFillList.clear();
-			interactedThisHold = false;
 
 			lastFreshPressMouseRatio = null;
 
@@ -256,7 +260,6 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 			autoRepeatWaitingOnCooldown = true;
 			backFillList.clear();
-			interactedThisHold = false;
 
 			Window window = client.getWindow();
 			if (window.getGuiScaledWidth() > 0 && window.getGuiScaledHeight() > 0) {
@@ -304,12 +307,6 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 		// don't override behavior of clicking activatable blocks (and stairs) unless holding SNEAKING to replicate vanilla behaviors
 		if(isTargetBlockActivatable && !(targetBlock instanceof StairBlock) && !client.player.isShiftKeyDown()) {
-			if (freshKeyPress) interactedThisHold = true;
-			return;
-		}
-
-		// if the target block was activated, do not immediately place on whatever was revealed
-		if (interactedThisHold && !freshKeyPress) {
 			return;
 		}
 
