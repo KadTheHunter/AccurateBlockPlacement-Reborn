@@ -84,8 +84,9 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 	@Unique
 	private Boolean autoRepeatWaitingOnCooldown = true;
 	@Unique
+	private Vec3 lastFreshPressView = null;
 	@Unique
-	private Vec3 lastFreshPressMouseRatio = null;
+	private Vec3 lastFreshPressPos = null;
 	@Unique
 	private final ArrayList<HitResult> backFillList = new ArrayList<>();
 
@@ -225,7 +226,8 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 			autoRepeatWaitingOnCooldown = true;
 			backFillList.clear();
 
-			lastFreshPressMouseRatio = null;
+			lastFreshPressView = null;
+			lastFreshPressPos = null;
 
 			return;
 		}
@@ -261,15 +263,8 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 			autoRepeatWaitingOnCooldown = true;
 			backFillList.clear();
 
-			Window window = client.getWindow();
-			if (window.getGuiScaledWidth() > 0 && window.getGuiScaledHeight() > 0) {
-				lastFreshPressMouseRatio = new Vec3(
-						client.mouseHandler.getScaledXPos(window) / window.getGuiScaledWidth(),
-						client.mouseHandler.getScaledYPos(window) / window.getGuiScaledHeight(), 0);
-			}
-			else {
-				lastFreshPressMouseRatio = null;
-			}
+			lastFreshPressView = new Vec3(client.player.getYRot(), client.player.getXRot(), 0);
+			lastFreshPressPos = client.player.position();
 		}
 
 		// if player is actively using an item (i.e. a shield), let vanilla take over
@@ -362,15 +357,6 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 
 			IMinecraftClientAccessor clientAccessor = (IMinecraftClientAccessor) client;
 
-			Vec3 currentMouseRatio = null;
-
-			Window window = client.getWindow();
-			if (window.getGuiScaledWidth() > 0 && window.getGuiScaledHeight() > 0) {
-				lastFreshPressMouseRatio = new Vec3(
-						client.mouseHandler.getScaledXPos(window) / window.getGuiScaledWidth(),
-						client.mouseHandler.getScaledYPos(window) / window.getGuiScaledHeight(), 0);
-			}
-
 			// Condition:
 			// [ [ we have a fresh key press ] OR
 			// [ [ we have no 'seen' history or the 'seen' history isn't a match ] AND
@@ -384,9 +370,12 @@ public abstract class MinecraftMixin implements IMinecraftClientAccessor {
 					&& Math.abs(facingAxisPlayerLastPos - facingAxisPlayerPos) >= 0.99d // because precision
 					&& Math.abs(facingAxisPlayerLastPos - facingAxisLastPlacedPos) < Math.abs(facingAxisPlayerPos - facingAxisLastPlacedPos));
 
-			boolean hasMouseMoved = (currentMouseRatio != null && lastFreshPressMouseRatio != null && lastFreshPressMouseRatio.distanceTo(currentMouseRatio) >= 0.1);
+			boolean hasAimed = lastFreshPressView != null && lastFreshPressPos != null
+					&& (Math.abs(client.player.getYRot() - lastFreshPressView.x) > 0.1
+					|| Math.abs(client.player.getXRot() - lastFreshPressView.y) > 0.1
+					|| client.player.position().distanceToSqr(lastFreshPressPos) > 0.01);
 
-			boolean isOnCooldown = autoRepeatWaitingOnCooldown && clientAccessor.accurateblockplacement_GetItemUseCooldown() > 0 && !isPlacementTargetFresh;
+			boolean isOnCooldown = autoRepeatWaitingOnCooldown && clientAccessor.accurateblockplacement_GetItemUseCooldown() > 0 && !hasAimed;
 
 			// if [ [ this is a fresh keypress ] OR
 			// [ [ we have a fresh place to put a block ] AND
